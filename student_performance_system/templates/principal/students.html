@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Title</title>
+</head>
+<body>
+<h2>All Students</h2>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Course</th>
+    <th>Semester</th>
+</tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.name }}</td>
+    <td>{{ student.email }}</td>
+    <td>{{ student.department.name if student.department else "" }}</td>
+    <td>{{ student.course.name if student.course else "" }}</td>
+    <td>{{ student.semester }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/principal/dashboard">Back</a>
+</body>
+</html>

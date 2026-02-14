@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Mark Attendance</h2>
+
+    <!-- Select Subject -->
+    <form method="GET" action="{{ url_for('teacher.mark_attendance') }}">
+        <div class="mb-3">
+            <label for="subject_id" class="form-label">Select Subject</label>
+            <select name="subject_id" class="form-select" onchange="this.form.submit()" required>
+                <option value="">-- Select Subject --</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}"
+                        {% if selected_subject_id and selected_subject_id|int == subject.id %} selected {% endif %}>
+                        {{ subject.name }} (Sem {{ subject.semester }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+
+    {% if students %}
+    <form method="POST">
+        <input type="hidden" name="subject_id" value="{{ selected_subject_id }}">
+
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>
+                        <input type="radio" name="status_{{ student.id }}" value="Present" required> Present
+                        <input type="radio" name="status_{{ student.id }}" value="Absent"> Absent
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-success">
+            Save Attendance
+        </button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

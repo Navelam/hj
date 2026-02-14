@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Title</title>
+</head>
+<body>
+<h2>All Risk Predictions</h2>
+
+<table border="1">
+<tr>
+    <th>Student</th>
+    <th>Subject</th>
+    <th>Attendance %</th>
+    <th>Internal (20)</th>
+    <th>Risk Level</th>
+</tr>
+
+{% for p in predictions %}
+<tr>
+    <td>{{ p.student.name }}</td>
+    <td>{{ p.subject.name }}</td>
+    <td>{{ p.attendance_percentage }}</td>
+    <td>{{ p.internal_score_20 }}</td>
+    <td>{{ p.risk_level }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/principal/dashboard">Back</a>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Title</title>
+</head>
+<body>
+<h2>Students - {{ current_user.department }} Department</h2>
+
+<ul>
+    {% for student in students %}
+        <li>{{ student.username }}</li>
+    {% endfor %}
+</ul>
+
+    </body>
+</html>

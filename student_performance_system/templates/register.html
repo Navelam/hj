@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Title</title>
+</head>
+<body>
+<form method="POST" action="{{ url_for('auth.register') }}">
+
+
+
+
+<select name="role" id="role" onchange="showFields()" required>
+    <option value="">Select Role</option>
+    <option value="principal">Principal</option>
+    <option value="hod">HOD</option>
+    <option value="teacher">Teacher</option>
+    <option value="student">Student</option>
+</select><br><br>
+
+<div id="principalFields" style="display:none;">
+    <input type="email" name="email" placeholder="Principal Email"><br><br>
+</div>
+
+<div id="hodFields" style="display:none;">
+    <input type="text" name="name" placeholder="HOD Name"><br><br>
+    <input type="text" name="department" placeholder="Department"><br><br>
+</div>
+
+<div id="teacherFields" style="display:none;">
+    <input type="text" name="name" placeholder="Teacher Name"><br><br>
+    <input type="text" name="department" placeholder="Department"><br><br>
+    <input type="text" name="subject" placeholder="Subject"><br><br>
+    <input type="text" name="username" placeholder="Username"><br><br>
+</div>
+
+<div id="studentFields" style="display:none;">
+    <input type="text" name="student_id" placeholder="Student ID"><br><br>
+    <input type="text" name="department" placeholder="Department"><br><br>
+    <input type="text" name="username" placeholder="Username"><br><br>
+</div>
+
+<input type="password" name="password" placeholder="Password" required><br><br>
+
+<button type="submit">Register</button>
+
+</form>
+
+<script>
+function showFields() {
+    let role = document.getElementById("role").value;
+
+    document.getElementById("principalFields").style.display = "none";
+    document.getElementById("hodFields").style.display = "none";
+    document.getElementById("teacherFields").style.display = "none";
+    document.getElementById("studentFields").style.display = "none";
+
+    if (role == "principal")
+        document.getElementById("principalFields").style.display = "block";
+    else if (role == "hod")
+        document.getElementById("hodFields").style.display = "block";
+    else if (role == "teacher")
+        document.getElementById("teacherFields").style.display = "block";
+    else if (role == "student")
+        document.getElementById("studentFields").style.display = "block";
+}
+</script>
+</body>
+</html>
